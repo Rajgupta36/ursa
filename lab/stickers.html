@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sticker lab · Ursa</title><meta name="robots" content="noindex">
+<style>
+@font-face { font-family: Jakarta; src: url(../fonts/PlusJakartaSans.ttf); font-weight: 200 800; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 500 14px/1.4 Jakarta, system-ui; color: #111; background: #EDEDE8; display: grid; grid-template-columns: 1fr 300px; height: 100vh; -webkit-font-smoothing: antialiased; }
+#stage { position: relative; margin: 20px; background: #FAFAF7; border-radius: 28px; overflow: hidden; cursor: crosshair; box-shadow: 0 1px 2px #0001, 0 12px 40px #0000000d; }
+#field { position: absolute; inset: 0; }
+.sticker { position: absolute; transform: rotate(var(--tilt)); pointer-events: none; }
+.sticker svg { display: block; width: 100%; overflow: visible; }
+#headline { position: absolute; left: 50%; top: 50%; translate: -50% -50%; font: 800 clamp(48px, 8vw, 120px)/.9 Jakarta; letter-spacing: -.045em; text-align: center; pointer-events: none; }
+#seed { position: absolute; left: 20px; bottom: 16px; font: 600 12px Jakarta; color: #66665F; font-variant-numeric: tabular-nums; }
+aside { overflow: auto; padding: 20px 20px 20px 0; }
+label { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; margin: 0 0 12px; font-weight: 600; }
+label output { color: #66665F; font-variant-numeric: tabular-nums; }
+label input, label select { grid-column: 1 / -1; width: 100%; }
+button { font: 700 14px Jakarta; border: 0; border-radius: 99px; padding: 10px 16px; background: #111; color: #fff; cursor: pointer; }
+button.ghost { background: #fff; color: #111; }
+#rail { display: grid; gap: 6px; margin-top: 12px; }
+#rail button { text-align: left; background: #fff; color: #111; font-weight: 600; border-radius: 12px; }
+#msg { font-size: 12px; color: #66665F; min-height: 1.4em; margin: 8px 0; }
+</style></head>
+<body>
+<div id="stage" title="Click for a new layout"><div id="headline" data-sticker-avoid>Your cycle.<br>Your phone.</div><div id="field"></div><div id="seed"></div></div>
+<aside>
+<h3 style="margin:0 0 14px;font-weight:800">Sticker lab</h3>
+<p style="margin:0 0 16px;color:#66665F">Click the page for a new layout. Move the knobs. Save the ones you like.</p>
+<div id="knobs"></div>
+<label>Headline <select id="hl"><option value="1">Show (stickers avoid it)</option><option value="0">Hide</option></select></label>
+<div style="display:flex;gap:8px"><button id="save">Save</button><button class="ghost" id="copy">Copy JSON</button></div>
+<div id="msg"></div>
+<div id="rail"></div>
+</aside>
+<script src="../js/doodles.js"></script>
+<script src="../js/stickers.js"></script>
+<script>
+var S = UrsaStickers, cfg = { seed: 1, mode: 'frame', set: 'mixed', palette: 'candy', count: 12, sizeMin: 5, sizeMax: 10,
+  tilt: 14, misregister: .04, edge: 0, weight: .045, gap: 2, overlap: 0, band: 12 };
+var KNOBS = [
+  ['mode', ['scatter', 'frame', 'corners']], ['set', Object.keys(S.SETS)], ['palette', Object.keys(S.PALETTES)],
+  ['count', 1, 40, 1], ['sizeMin', 2, 20, .5], ['sizeMax', 3, 30, .5], ['tilt', 0, 35, 1],
+  ['misregister', 0, .1, .005], ['weight', .025, .07, .005], ['edge', 0, .14, .01],
+  ['gap', 0, 10, .5], ['overlap', 0, .4, .02], ['band', 4, 30, 1]];
+var box = document.getElementById('knobs');
+KNOBS.forEach(function (k) {
+  var l = document.createElement('label'), name = k[0], out = '<output id="o-' + name + '"></output>';
+  if (Array.isArray(k[1])) l.innerHTML = name + out + '<select id="k-' + name + '">' + k[1].map(function (v) { return '<option>' + v + '</option>'; }).join('') + '</select>';
+  else l.innerHTML = name + out + '<input type="range" id="k-' + name + '" min="' + k[1] + '" max="' + k[2] + '" step="' + k[3] + '">';
+  box.appendChild(l);
+  var inp = l.querySelector('#k-' + name); inp.value = cfg[name];
+  inp.addEventListener('input', function () { cfg[name] = Array.isArray(k[1]) ? inp.value : +inp.value;
+    if (cfg.sizeMax < cfg.sizeMin) cfg.sizeMax = cfg.sizeMin; draw(); });
+});
+function sync() { KNOBS.forEach(function (k) { var i = document.getElementById('k-' + k[0]); i.value = cfg[k[0]]; document.getElementById('o-' + k[0]).textContent = cfg[k[0]]; }); }
+function draw() {
+  document.getElementById('headline').style.display = document.getElementById('hl').value === '1' ? '' : 'none';
+  var hl = document.getElementById('headline'); hl.toggleAttribute('data-sticker-avoid', hl.style.display !== 'none');
+  S.render(document.getElementById('field'), cfg); sync();
+  document.getElementById('seed').textContent = 'seed ' + cfg.seed;
+}
+document.getElementById('hl').onchange = draw;
+document.getElementById('stage').onclick = function () { cfg.seed = Math.floor(Math.random() * 1e9); draw(); };
+function json() { return JSON.stringify(cfg, null, 2); }
+function saved() { try { return JSON.parse(localStorage.getItem('ursa-stickers') || '[]'); } catch (e) { return []; } }
+function rail() {
+  var r = document.getElementById('rail'); r.innerHTML = '';
+  saved().forEach(function (c, i) { var b = document.createElement('button'); b.textContent = (i + 1) + '. ' + c.mode + ' · ' + c.set + ' · ' + c.palette + ' · seed ' + c.seed;
+    b.onclick = function () { cfg = Object.assign({}, c); draw(); }; r.appendChild(b); });
+}
+document.getElementById('copy').onclick = function () { navigator.clipboard.writeText(json()); say('Copied the full config.'); };
+document.getElementById('save').onclick = function () {
+  var list = saved(); list.unshift(Object.assign({}, cfg)); localStorage.setItem('ursa-stickers', JSON.stringify(list.slice(0, 30)));
+  navigator.clipboard && navigator.clipboard.writeText(json()).catch(function () {});
+  rail(); say('Saved and copied. Paste it into js/sticker-configs.js to use it on the page.');
+};
+function say(t) { document.getElementById('msg').textContent = t; }
+var t; addEventListener('resize', function () { clearTimeout(t); t = setTimeout(draw, 100); });
+document.fonts.ready.then(draw); rail();
+</script>
+</body></html>

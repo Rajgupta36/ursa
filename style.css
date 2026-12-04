@@ -41,6 +41,7 @@ a:hover { text-decoration: underline; }
 .brand img { width: 34px; height: 34px; border-radius: 9px; }
 .top nav { margin-left: auto; display: flex; gap: 22px; align-items: center; font-size: 15px; font-weight: 600; }
 .top nav a { color: var(--ink-2); }
+.top nav a:not(.pill) { padding: 11px 0; }
 .top nav a.pill { background: var(--ink); color: var(--on-ink); padding: 8px 16px; border-radius: 999px; }
 .top nav a.pill:hover { text-decoration: none; opacity: .88; }
 @media (max-width: 720px) { .top nav a:not(.pill) { display: none; } }
