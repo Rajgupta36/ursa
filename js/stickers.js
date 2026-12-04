@@ -4,7 +4,7 @@
   'use strict';
   var PALETTES = {
     candy: ['#FF6B9A', '#FFD23F'], leafy: ['#7ED9A6', '#8DB4FF'], lavender: ['#B8A8FF', '#FF8E6E'],
-    sunny: ['#FFD23F', '#FF8E6E'], sky: ['#8DB4FF', '#FFD3E2'], blush: ['#FFD3E2', '#B8A8FF']
+    sunny: ['#FFD23F'], sky: ['#8DB4FF', '#FFD3E2'], blush: ['#FFD3E2', '#B8A8FF']
   };
   var SETS = {
     decor: ['flower', 'moon', 'heart', 'star', 'sparkle', 'cloud', 'sun', 'leaf', 'teaCup'],
