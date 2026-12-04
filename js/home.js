@@ -10,6 +10,10 @@
   function onScroll() { top && top.classList.toggle('scrolled', window.scrollY > 8); }
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
+  // Hero: the scrapbook page, drawn from the config saved in the hero lab.
+  var art = document.getElementById('hero-art');
+  if (art && window.UrsaHero) window.UrsaHero.render(art, JSON.parse(art.dataset.hero));
+
   // Bear and single big doodles.
   $$('[data-bear]').forEach(function (el) { el.innerHTML = D.bearSVG(el.dataset.bear, { edge: .05 }); });
   $$('[data-big]').forEach(function (el) { el.innerHTML = D.svg(el.dataset.big, { tint: TINT[el.dataset.t], edge: .07, weight: .04 }); });

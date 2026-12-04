@@ -36,29 +36,42 @@
 .framed > svg.frame path { fill: none; stroke: var(--ink); stroke-width: var(--stroke); stroke-linejoin: round; }
 @media (prefers-color-scheme: dark) { .framed::before { filter: saturate(.85) brightness(.62); } }
 
-/* Hero */
-.hero2 { padding: clamp(64px, 8vw, 104px) 0 clamp(56px, 7vw, 96px); background: linear-gradient(var(--blush-wash), var(--paper)); }
-.hero2-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 40px; align-items: center; }
-.hero2 h1 { font-size: clamp(56px, 7.6vw, 108px); line-height: .88; letter-spacing: -.055em; margin: 0 0 28px; }
-.hero2 .note { margin-top: 14px; }
-.hero2-phone { position: relative; justify-self: end; margin-right: 3%; width: min(270px, 100%); }
-.hero2-phone .blob { --slab: var(--candy); position: absolute; width: 170%; aspect-ratio: 1; left: -52%; top: 2%;
-  border-radius: 50%; background: var(--blush); }
-@media (prefers-color-scheme: dark) { .hero2-phone .blob { background: #5A2440; } }
-.hero2-phone .phone { max-width: none; }
-.hero2-phone .front { position: relative; transform: rotate(4deg); z-index: 1; }
-.hero2-phone .back { position: absolute; inset: 0; transform: translate(-38%, 10%) rotate(-9deg) scale(.84); z-index: 0; }
-.hero-heart { position: absolute; z-index: 3; width: 30%; right: -16%; top: -4%; transform: rotate(14deg); }
-.bear-peek { position: absolute; z-index: 2; width: 44%; left: -30%; bottom: -2%; transform: rotate(-10deg); }
+/* Hero: a scrapbook page (art from js/hero.js, text is real HTML on top). Same cqw units as the lab. */
+.hero3 { padding: 16px clamp(12px, 2vw, 24px) clamp(48px, 6vw, 80px); }
+.hero3-frame { position: relative; max-width: 1240px; margin: 0 auto; container-type: inline-size; aspect-ratio: 16 / 9;
+  border-radius: clamp(20px, 2.2cqw, 32px); overflow: hidden; color: #111;
+  background: linear-gradient(90deg, rgba(255,107,154,.12) 50%, transparent 0) 0 0 / 2.4cqw 2.4cqw,
+    linear-gradient(rgba(255,107,154,.12) 50%, transparent 0) 0 0 / 2.4cqw 2.4cqw, #FFF6F9;
+  box-shadow: 0 1px 2px rgba(90,20,50,.08), 0 18px 50px rgba(90,20,50,.10); }
+.hero3-art { position: absolute; inset: 0; }
+.hero3 .uh { background: none !important; }
+.hero3-text { position: absolute; left: 5cqw; top: 8cqw; width: 42cqw; z-index: 6; }
+.hero3-note { margin: 1.4cqw 0 0; font: 500 1.1cqw/1.4 Jakarta, system-ui; color: #66665F; }
+.hero3 .uh-button { cursor: default; }
+@media (max-width: 720px) {
+  .hero3 { padding: 8px 10px 48px; }
+  .hero3-frame { aspect-ratio: auto; border-radius: 24px;
+    background-size: 18px 18px, 18px 18px, auto; }
+  .hero3-text { position: relative; left: auto; top: auto; width: auto; padding: 40px 22px 4px; }
+  .hero3 .uh-h1 { font-size: clamp(44px, 13.5vw, 64px); margin-bottom: 18px; }
+  .hero3 .uh-lede { max-width: none; font-size: 17px; margin-bottom: 22px; }
+  .hero3 .uh-button { font-size: 15px; padding: 13px 22px; }
+  .hero3-note { font-size: 13px; margin-top: 12px; }
+  /* Show the right half of the page (the photos), cropped to fit. */
+  .hero3-art { position: relative; inset: auto; overflow: hidden; aspect-ratio: 54 / 45; }
+  .hero3-art .uh { width: 185.2%; margin: -3% 0 0 -85.2%; }
+}
+/* The page's pieces pop on in order; Reduce Motion skips it. */
+@keyframes uh-pop { from { opacity: 0; scale: .7; } }
+@media (prefers-reduced-motion: no-preference) {
+  .hero3 .uh > :not(.uh-arrows) { animation: uh-pop .55s var(--spring) both; animation-delay: calc(var(--i, 0) * 55ms + 80ms); }
+  .hero3 .uh-arrows { animation: uh-pop .4s ease-out both .8s; scale: 1; }
+}
 /* Washi tape: a striped pink strip holding the screen down. */
 .tape { position: absolute; z-index: 3; top: -14px; left: 50%; width: 46%; height: 30px; transform: translateX(-50%) rotate(-4deg);
   background: repeating-linear-gradient(-45deg, rgba(255,107,154,.78) 0 8px, rgba(255,211,226,.85) 8px 16px);
   clip-path: polygon(2% 0, 98% 4%, 100% 50%, 97% 100%, 3% 96%, 0 50%); }
 .snap:nth-child(2) .tape { transform: translateX(-50%) rotate(5deg); }
-@media (max-width: 860px) {
-  .hero2-grid { grid-template-columns: 1fr; gap: 56px; }
-  .hero2-phone { width: min(230px, 58%); margin-left: 18%; }
-}
 
 /* Sticker sheet */
 .head { max-width: 680px; margin-bottom: 44px; }
@@ -159,20 +172,15 @@ figcaption b { display: block; font-size: 19px; color: var(--ink); letter-spacin
 .motion [data-in].is-in { opacity: 1; transform: none; transition: opacity .7s var(--ease), transform .8s var(--ease); }
 .motion .s1[data-in].is-in { transform: rotate(-5deg); } .motion .s2[data-in].is-in { transform: rotate(2deg); } .motion .s3[data-in].is-in { transform: rotate(6deg); }
 .motion .s1[data-in] { transform: rotate(-5deg) translateY(24px); } .motion .s2[data-in] { transform: rotate(2deg) translateY(24px); } .motion .s3[data-in] { transform: rotate(6deg) translateY(24px); }
-.motion .sticker, .motion .stk, .motion .corner, .motion .bear-peek, .motion .big-lock, .motion .hero-heart { opacity: 0; }
-.motion .hero-heart { transform: rotate(-20deg) scale(.4); }
-.motion .in .hero-heart { opacity: 1; transform: rotate(14deg); transition: transform .6s var(--spring) .5s, opacity .2s linear .5s; }
-.calm .hero-heart { opacity: 0; } .calm .in .hero-heart { opacity: 1; transition: opacity .5s linear; }
+.motion .sticker, .motion .stk, .motion .corner, .motion .big-lock { opacity: 0; }
 .motion .sticker { transform: rotate(var(--tilt)) scale(.4); }
 .motion .stk { transform: rotate(var(--tilt)) scale(.4); }
 .motion .corner { transform: scale(.4) rotate(-20deg); }
-.motion .bear-peek { transform: rotate(-10deg) translate(30%, 20%) scale(.6); }
 .motion .big-lock { transform: rotate(-20deg) scale(.6); }
-.motion .in .sticker, .motion .in .stk, .motion .in .corner, .motion .in .bear-peek, .motion .in .big-lock,
+.motion .in .sticker, .motion .in .stk, .motion .in .corner, .motion .in .big-lock,
 .motion .in.big-lock { opacity: 1; transition: transform .6s var(--spring), opacity .2s linear; transition-delay: calc(var(--i, 0) * 45ms + 120ms); }
 .motion .in .sticker, .motion .in .stk { transform: rotate(var(--tilt)) scale(1); }
 .motion .in .corner { transform: none; }
-.motion .in .bear-peek { transform: rotate(-10deg); transition-delay: .35s; }
 .motion .in .big-lock, .motion .in.big-lock { transform: rotate(-7deg); }
 @media (hover: hover) and (pointer: fine) { .motion .in .sheet-grid li:hover .stk { transform: rotate(0deg) scale(1.06); transition: transform .25s var(--ease); } }
 .calm [data-in], .calm .sticker, .calm .stk, .calm .corner { opacity: 0; }

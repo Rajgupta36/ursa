@@ -13,7 +13,7 @@
 .uh-polaroid { margin: 0; padding: .9cqw .9cqw 0; background: #fff; border-radius: .4cqw;
   box-shadow: 0 .2cqw .4cqw rgba(90, 20, 50, .12), 0 1.4cqw 2.6cqw rgba(90, 20, 50, .14); z-index: 1; }
 .uh-polaroid img { aspect-ratio: 4 / 5; object-fit: cover; object-position: top; border-radius: .2cqw; }
-.uh-polaroid figcaption { font: 700 1.5cqw/3.6cqw Jakarta, system-ui; text-align: center; letter-spacing: -.01em; }
+.uh-polaroid figcaption { color: #111; font: 700 1.5cqw/3.6cqw Jakarta, system-ui; text-align: center; letter-spacing: -.01em; }
 .uh-tape { height: 2.3cqw; z-index: 3; mix-blend-mode: multiply;
   background: repeating-linear-gradient(45deg, var(--tp) 0 .55cqw, rgba(255, 255, 255, .55) .55cqw 1.1cqw); }
 .uh-sheet { background: #fff; border-radius: 2cqw; z-index: 0;

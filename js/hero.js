@@ -1,5 +1,5 @@
 /* Hero generator: a pure function of its config. Same config = same hero, every time.
-   Units are cqw (1% of the hero's width); the hero is 100 x 56.25. Used by lab/hero.html.
+   Units are cqw (1% of the hero's width); the hero is 100 x 56.25. Used by lab/hero.html and the home page (index.html, with text: false: the page keeps its own headline).
    Rules (fixed): paper ground, two inks (pink + near-black, one optional yellow), every object is a die-cut sticker,
    tape is see-through and darkens where it overlaps, the headline is a label, notes point at real features. */
 (function (root) {
@@ -81,7 +81,7 @@
       return '<span class="uh-stk" style="' + pos(x, y, s, rot) + '">' + D.svg(name, { tint: tint, edge: .1, misregister: .035 }) + '</span>';
     }
     function shot(src, x, y, w, rot, kind) {
-      var h = kind === 'polaroid' ? w * 1.22 : w * 1434 / 660 + 1.6;
+      var h = kind === 'polaroid' ? (w - 1.8) * 1.25 + 4.5 : w * 1434 / 660 + 1.6; // polaroid: padding + 4:5 photo + caption
       var box = { x: x, y: y, w: w, h: h, rot: rot };
       parts.push('<figure class="uh-' + kind + '" style="' + pos(x, y, w, rot) + '"><img src="' + src + '" alt="">' +
         (kind === 'polaroid' ? '<figcaption>' + src.replace(/.*\d-|\.jpg/g, '') + '</figcaption>' : '') + '</figure>');
@@ -164,7 +164,8 @@
     el.setAttribute('style', paper(c, pink) + ';--pink:' + pink);
     el.innerHTML = parts.join('') + over.join('') +
       '<svg class="uh-arrows" viewBox="0 0 100 ' + H + '" preserveAspectRatio="none" aria-hidden="true">' + arrows.join('') + '</svg>' +
-      notes.join('') + headline(c, rnd, pink);
+      notes.join('') + (c.text === false ? '' : headline(c, rnd, pink));
+    Array.prototype.forEach.call(el.children, function (n, i) { n.style.setProperty('--i', i); });
   }
 
   root.UrsaHero = { render: render, PINKS: PINKS, mulberry32: mulberry32 };
