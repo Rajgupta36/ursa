@@ -4,13 +4,15 @@
   'use strict';
   var PALETTES = {
     candy: ['#FF6B9A', '#FFD23F'], leafy: ['#7ED9A6', '#8DB4FF'], lavender: ['#B8A8FF', '#FF8E6E'],
-    sunny: ['#FFD23F'], sky: ['#8DB4FF', '#FFD3E2'], blush: ['#FFD3E2', '#B8A8FF']
+    sunny: ['#FFD23F'], sky: ['#8DB4FF', '#FFD3E2'], blush: ['#FFD3E2', '#B8A8FF'],
+    girly: ['#FF6B9A', '#FFD3E2', '#FF6B9A', '#FFD3E2', '#FFD23F'], petal: ['#FFD3E2', '#FFFFFF']
   };
   var SETS = {
     decor: ['flower', 'moon', 'heart', 'star', 'sparkle', 'cloud', 'sun', 'leaf', 'teaCup'],
     body: ['flowLight', 'flowMedium', 'cramps', 'headache', 'bloating', 'tender', 'cravings', 'nausea'],
     moods: ['happy', 'calm', 'sad', 'irritable', 'anxious', 'emotional'],
     night: ['moon', 'star', 'sparkle', 'cloud', 'sleepOK', 'sleepyCat'],
+    girly: ['heart', 'flower', 'sparkle', 'heart', 'star', 'moon', 'cloud', 'happy', 'flower', 'calm', 'emotional', 'sparkle'],
     mixed: ['flower', 'moon', 'heart', 'star', 'sparkle', 'cloud', 'sun', 'happy', 'calm', 'flowLight', 'teaCup', 'leaf']
   };
 

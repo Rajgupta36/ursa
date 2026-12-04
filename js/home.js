@@ -3,7 +3,7 @@
   'use strict';
   window.__siteReady = true;
   var D = window.UrsaDoodles, S = window.UrsaStickers, CFG = window.UrsaStickerConfigs || {};
-  var TINT = { candy: '#FF6B9A', sunny: '#FFD23F', leafy: '#7ED9A6', lavender: '#B8A8FF', sky: '#8DB4FF', coral: '#FF8E6E' };
+  var TINT = { candy: '#FF6B9A', sunny: '#FFD23F', leafy: '#7ED9A6', lavender: '#B8A8FF', sky: '#8DB4FF', coral: '#FF8E6E', blush: '#FFD3E2' };
   var $$ = function (q) { return [].slice.call(document.querySelectorAll(q)); };
 
   var top = document.querySelector('.top');
@@ -32,7 +32,7 @@
       var el = e.target, w = el.offsetWidth, h = el.offsetHeight, svg = el.querySelector(':scope > svg.frame');
       if (!svg) { el.insertAdjacentHTML('afterbegin', '<svg class="frame" aria-hidden="true"><path/></svg>'); svg = el.querySelector(':scope > svg.frame'); }
       svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
-      svg.firstChild.setAttribute('d', D.frame(w, h, 30, w % 97 + 5));
+      svg.firstChild.setAttribute('d', D.frame(w, h, Math.min(+(el.dataset.r || 30), w / 2 - 2, h / 2 - 2), w % 97 + 5));
     });
   });
   $$('.framed').forEach(function (el) { ro.observe(el); });

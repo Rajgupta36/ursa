@@ -3,24 +3,25 @@
    2 every color fill sits a few px off its ink line, like a misregistered print
    3 ink is one weight; color is fills only
    4 doodles are stickers: tilted, sometimes over an edge, never in a tidy grid
-   5 two candy colors on the whole page: candy pink and sunny yellow
+   5 pink first: candy pink and blush everywhere, sunny yellow only as a small accent
    6 headlines are huge and tight; doodles go around them, never on them
    7 no stats row, no step cards, no FAQ grid
    8 doodles pop in once; Reduce Motion fades; nothing loops */
-.home { --stroke: 2.5px; --off-x: 6px; --off-y: 7px; --spring: cubic-bezier(.34, 1.45, .64, 1); overflow-x: clip; }
+.home { --blush-wash: #FFF0F5; --band: #D62767; --stroke: 2.5px; --off-x: 6px; --off-y: 7px; --spring: cubic-bezier(.34, 1.45, .64, 1); overflow-x: clip; }
 .home section { padding-top: 0; padding-bottom: 0; position: relative; isolation: isolate; }
 .home .block { padding-top: clamp(88px, 12vw, 140px); }
 .home .narrow { max-width: 760px; }
 .home h2 { font-size: clamp(38px, 6vw, 72px); line-height: .95; letter-spacing: -.05em; }
 .home .small { font-size: 14px; color: var(--muted); margin: 14px 0 0; }
+@media (prefers-color-scheme: dark) { .home { --blush-wash: #22161D; --band: #4A1A33; } }
 .home .lede { font-size: clamp(18px, 1.6vw, 21px); }
 
 /* Two-color print: the words in ink, a candy copy a hair off. */
 .print { color: var(--ink); text-shadow: .04em .05em 0 var(--tint, var(--candy)); }
 .print[data-tint="candy"] { --tint: var(--candy); }
-.mark { background: linear-gradient(var(--sunny), var(--sunny)) no-repeat 3px 88% / 100% 46%;
+.mark { background: linear-gradient(var(--blush), var(--blush)) no-repeat 3px 88% / 100% 46%;
   -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 2px; }
-@media (prefers-color-scheme: dark) { .mark { background-image: linear-gradient(#8A6A00, #8A6A00); } }
+@media (prefers-color-scheme: dark) { .mark { background-image: linear-gradient(#7A2B4C, #7A2B4C); } }
 
 /* Stickers */
 .stickers { position: absolute; inset: 0; pointer-events: none; z-index: -1; }
@@ -36,22 +37,33 @@
 @media (prefers-color-scheme: dark) { .framed::before { filter: saturate(.85) brightness(.62); } }
 
 /* Hero */
-.hero2 { padding: clamp(64px, 8vw, 104px) 0 clamp(40px, 6vw, 72px); }
+.hero2 { padding: clamp(64px, 8vw, 104px) 0 clamp(56px, 7vw, 96px); background: linear-gradient(var(--blush-wash), var(--paper)); }
 .hero2-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 40px; align-items: center; }
 .hero2 h1 { font-size: clamp(56px, 7.6vw, 108px); line-height: .88; letter-spacing: -.055em; margin: 0 0 28px; }
 .hero2 .note { margin-top: 14px; }
-.hero2-phone { position: relative; justify-self: center; width: min(300px, 100%); }
-.tilt-r { transform: rotate(4deg); }
-.bear-peek { position: absolute; z-index: 2; width: 44%; left: -26%; bottom: 4%; transform: rotate(-10deg); }
+.hero2-phone { position: relative; justify-self: end; margin-right: 3%; width: min(270px, 100%); }
+.hero2-phone .blob { --slab: var(--candy); position: absolute; width: 170%; aspect-ratio: 1; left: -52%; top: 2%;
+  border-radius: 50%; background: var(--blush); }
+@media (prefers-color-scheme: dark) { .hero2-phone .blob { background: #5A2440; } }
+.hero2-phone .phone { max-width: none; }
+.hero2-phone .front { position: relative; transform: rotate(4deg); z-index: 1; }
+.hero2-phone .back { position: absolute; inset: 0; transform: translate(-38%, 10%) rotate(-9deg) scale(.84); z-index: 0; }
+.hero-heart { position: absolute; z-index: 3; width: 30%; right: -16%; top: -4%; transform: rotate(14deg); }
+.bear-peek { position: absolute; z-index: 2; width: 44%; left: -30%; bottom: -2%; transform: rotate(-10deg); }
+/* Washi tape: a striped pink strip holding the screen down. */
+.tape { position: absolute; z-index: 3; top: -14px; left: 50%; width: 46%; height: 30px; transform: translateX(-50%) rotate(-4deg);
+  background: repeating-linear-gradient(-45deg, rgba(255,107,154,.78) 0 8px, rgba(255,211,226,.85) 8px 16px);
+  clip-path: polygon(2% 0, 98% 4%, 100% 50%, 97% 100%, 3% 96%, 0 50%); }
+.snap:nth-child(2) .tape { transform: translateX(-50%) rotate(5deg); }
 @media (max-width: 860px) {
   .hero2-grid { grid-template-columns: 1fr; gap: 56px; }
-  .hero2-phone { width: min(250px, 70%); }
+  .hero2-phone { width: min(230px, 58%); margin-left: 18%; }
 }
 
 /* Sticker sheet */
 .head { max-width: 680px; margin-bottom: 44px; }
 .head p { margin-top: 18px; }
-.sheet { --slab: var(--sunny); padding: clamp(28px, 5vw, 56px) clamp(16px, 4vw, 48px) 32px; }
+.sheet { --slab: var(--candy); padding: clamp(28px, 5vw, 56px) clamp(16px, 4vw, 48px) 32px; }
 .sheet-grid { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 22px clamp(10px, 3vw, 34px); }
 .sheet-grid li { width: clamp(92px, 13vw, 128px); display: flex; flex-direction: column; align-items: center; gap: 6px;
   transform: translateY(var(--dy, 0)); font-weight: 700; font-size: 15px; letter-spacing: -.01em; text-align: center; }
@@ -79,7 +91,7 @@ figcaption b { display: block; font-size: 19px; color: var(--ink); letter-spacin
 }
 
 /* Range */
-.range { --slab: var(--sunny); display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: clamp(28px, 5vw, 56px); }
+.range { --slab: var(--blush); display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; padding: clamp(28px, 5vw, 56px); }
 .range h2 { font-size: clamp(34px, 4.6vw, 56px); }
 .range p { color: var(--ink-2); margin: 0; }
 .range-days { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; align-items: center; }
@@ -92,16 +104,16 @@ figcaption b { display: block; font-size: 19px; color: var(--ink); letter-spacin
 @media (max-width: 860px) { .range { grid-template-columns: 1fr; } }
 
 /* The one ink band. It flips with the theme: black in light mode, cream in dark. */
-.ink-band { margin-top: clamp(88px, 12vw, 140px); background: var(--ink); color: var(--paper); padding: clamp(72px, 10vw, 120px) 0 !important; overflow: clip; }
+.ink-band { margin-top: clamp(88px, 12vw, 140px); background: var(--band); color: #fff; padding: clamp(72px, 10vw, 120px) 0 !important; overflow: clip; }
 .ink-band h2 { font-size: clamp(34px, 5vw, 60px); }
-.ink-band p { color: color-mix(in srgb, var(--paper) 82%, var(--ink)); font-size: 18px; }
-.ink-band a { color: var(--paper); text-decoration: underline; text-underline-offset: 3px; }
+.ink-band p { color: rgba(255,255,255,.9); font-size: 18px; }
+.ink-band a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 .ink-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 48px; align-items: center; }
 .big-lock { justify-self: center; width: min(300px, 70%); transform: rotate(-7deg); }
 .dots { list-style: none; padding: 0; margin: 26px 0; display: grid; gap: 10px; font-weight: 600; }
 .dots li { padding-left: 26px; position: relative; }
 .dots li::before { content: ""; position: absolute; left: 2px; top: .5em; width: 12px; height: 12px; border-radius: 50%; border: 2px solid currentColor; }
-.dots li::after { content: ""; position: absolute; left: 5px; top: calc(.5em + 3px); width: 12px; height: 12px; border-radius: 50%; background: var(--sunny); z-index: -1; }
+.dots li::after { content: ""; position: absolute; left: 5px; top: calc(.5em + 3px); width: 12px; height: 12px; border-radius: 50%; background: var(--blush); z-index: -1; }
 @media (max-width: 860px) { .ink-grid { grid-template-columns: 1fr; } .big-lock { width: 200px; } }
 
 /* Pricing */
@@ -135,7 +147,7 @@ figcaption b { display: block; font-size: 19px; color: var(--ink); letter-spacin
 .more { margin-top: 22px; font-weight: 700; }
 
 /* The end */
-.end { padding: clamp(100px, 14vw, 170px) 0 clamp(40px, 6vw, 80px) !important; text-align: center; }
+.end { padding: clamp(100px, 14vw, 170px) 0 clamp(40px, 6vw, 80px) !important; text-align: center; background: linear-gradient(var(--paper), var(--blush-wash)); }
 .end-inner { max-width: 640px; }
 .end-bear { width: 150px; margin: 0 auto 8px; }
 .end h2 { font-size: clamp(44px, 7vw, 88px); }
@@ -144,11 +156,13 @@ figcaption b { display: block; font-size: 19px; color: var(--ink); letter-spacin
 
 /* Motion: everything plays once. Stickers pop on a soft spring; Reduce Motion only fades. */
 .motion [data-in] { opacity: 0; transform: translateY(18px); }
-.motion .tilt-r[data-in] { transform: rotate(4deg) translateY(18px); }
 .motion [data-in].is-in { opacity: 1; transform: none; transition: opacity .7s var(--ease), transform .8s var(--ease); }
 .motion .s1[data-in].is-in { transform: rotate(-5deg); } .motion .s2[data-in].is-in { transform: rotate(2deg); } .motion .s3[data-in].is-in { transform: rotate(6deg); }
 .motion .s1[data-in] { transform: rotate(-5deg) translateY(24px); } .motion .s2[data-in] { transform: rotate(2deg) translateY(24px); } .motion .s3[data-in] { transform: rotate(6deg) translateY(24px); }
-.motion .sticker, .motion .stk, .motion .corner, .motion .bear-peek, .motion .big-lock { opacity: 0; }
+.motion .sticker, .motion .stk, .motion .corner, .motion .bear-peek, .motion .big-lock, .motion .hero-heart { opacity: 0; }
+.motion .hero-heart { transform: rotate(-20deg) scale(.4); }
+.motion .in .hero-heart { opacity: 1; transform: rotate(14deg); transition: transform .6s var(--spring) .5s, opacity .2s linear .5s; }
+.calm .hero-heart { opacity: 0; } .calm .in .hero-heart { opacity: 1; transition: opacity .5s linear; }
 .motion .sticker { transform: rotate(var(--tilt)) scale(.4); }
 .motion .stk { transform: rotate(var(--tilt)) scale(.4); }
 .motion .corner { transform: scale(.4) rotate(-20deg); }

@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#FAFAF7" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#141317" media="(prefers-color-scheme: dark)">
 <script>(function(d){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('motion');else d.classList.add('calm');setTimeout(function(){if(!window.__siteReady)d.classList.remove('motion')},2500)})(document.documentElement)</script>
 <link rel="preload" href="fonts/PlusJakartaSans.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=5"><link rel="stylesheet" href="home.css?v=5"><link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="style.css?v=5"><link rel="stylesheet" href="home.css?v=6"><link rel="icon" href="favicon.png">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"MobileApplication","name":"Ursa: Period & Cycle Tracker","alternateName":"Ursa",
  "operatingSystem":"iOS 17 or later","applicationCategory":"HealthApplication",
@@ -43,8 +43,11 @@
 <p class="note">Free to log, track and predict. iPhone, iOS 17 or later.</p>
 </div>
 <div class="hero2-phone" data-sticker-avoid data-in>
+<div class="blob framed" data-r="999" aria-hidden="true"></div>
+<div class="phone back"><img src="img/app/2-log.jpg" alt="" width="660" height="1434"></div>
+<div class="phone front"><img src="img/app/1-today.jpg" alt="Ursa's Today screen: day 12 of your cycle on a ring of dots, and next period likely in 17 days" width="660" height="1434" fetchpriority="high"><span class="tape" aria-hidden="true"></span></div>
+<span class="hero-heart" data-corner="heart" data-t="candy" aria-hidden="true"></span>
 <div class="bear-peek" data-bear="wave"></div>
-<div class="phone tilt-r"><img src="img/app/1-today.jpg" alt="Ursa's Today screen: day 12 of your cycle on a ring of dots, and next period likely in 17 days" width="660" height="1434" fetchpriority="high"></div>
 </div>
 </div>
 </section>
@@ -59,16 +62,16 @@
 <ul class="sheet-grid" data-sheet>
 <li data-d="flowLight" data-t="candy">Light flow</li>
 <li data-d="flowHeavy" data-t="candy">Heavy flow</li>
-<li data-d="cramps" data-t="sunny">Cramps</li>
-<li data-d="headache" data-t="sunny">Headache</li>
+<li data-d="cramps" data-t="blush">Cramps</li>
+<li data-d="headache" data-t="blush">Headache</li>
 <li data-d="bloating" data-t="candy">Bloating</li>
-<li data-d="cravings" data-t="sunny">Cravings</li>
+<li data-d="cravings" data-t="blush">Cravings</li>
 <li data-d="happy" data-t="sunny">Happy</li>
-<li data-d="calm" data-t="candy">Calm</li>
-<li data-d="sad" data-t="sunny">Low</li>
+<li data-d="calm" data-t="blush">Calm</li>
+<li data-d="sad" data-t="blush">Low</li>
 <li data-d="emotional" data-t="candy">Teary</li>
-<li data-d="tired" data-t="sunny">Tired</li>
-<li data-d="sleepGreat" data-t="candy">Slept well</li>
+<li data-d="tired" data-t="blush">Tired</li>
+<li data-d="sleepGreat" data-t="blush">Slept well</li>
 </ul>
 <p class="sheet-foot">and acne, nausea, tender breasts, back pain, energy, sex, discharge and notes</p>
 </div>
@@ -79,18 +82,18 @@
 <div class="head" data-in><h2 id="screens-title">Plain words.<br>No charts to decode.</h2></div>
 <div class="snaps">
 <figure class="snap s1" data-in>
-<div class="phone"><img src="img/app/3-calendar.jpg" alt="Calendar for November with period days, a predicted period and the fertile window estimate" loading="lazy" width="660" height="1434"></div>
+<div class="phone"><span class="tape" aria-hidden="true"></span><img src="img/app/3-calendar.jpg" alt="Calendar for November with period days, a predicted period and the fertile window estimate" loading="lazy" width="660" height="1434"></div>
 <span class="corner" data-corner="heart" data-t="candy"></span>
 <figcaption><b>Calendar</b> Period days, predictions and the fertile window estimate, each in its own color.</figcaption>
 </figure>
 <figure class="snap s2" data-in>
-<div class="phone"><img src="img/app/2-log.jpg" alt="Log sheet with doodle buttons for period flow, how your body feels and mood" loading="lazy" width="660" height="1434"></div>
-<span class="corner" data-corner="flower" data-t="sunny"></span>
+<div class="phone"><span class="tape" aria-hidden="true"></span><img src="img/app/2-log.jpg" alt="Log sheet with doodle buttons for period flow, how your body feels and mood" loading="lazy" width="660" height="1434"></div>
+<span class="corner" data-corner="flower" data-t="blush"></span>
 <figcaption><b>Log</b> Moods are little face buddies, not a scale from 1 to 10.</figcaption>
 </figure>
 <figure class="snap s3" data-in>
-<div class="phone"><img src="img/app/4-insights.jpg" alt="Insights: average cycle 28 days, average period 5 days, and patterns in plain words" loading="lazy" width="660" height="1434"></div>
-<span class="corner" data-corner="sparkle" data-t="candy"></span>
+<div class="phone"><span class="tape" aria-hidden="true"></span><img src="img/app/4-insights.jpg" alt="Insights: average cycle 28 days, average period 5 days, and patterns in plain words" loading="lazy" width="660" height="1434"></div>
+<span class="corner" data-corner="sparkle" data-t="blush"></span>
 <figcaption><b>Insights</b> Your averages, how regular you are, and what keeps coming back. Premium.</figcaption>
 </figure>
 </div>
@@ -115,7 +118,7 @@
 <section id="privacy" class="ink-band" aria-labelledby="privacy-title">
 <div class="stickers" data-stickers="night" aria-hidden="true"></div>
 <div class="wrap ink-grid">
-<div class="big-lock" data-sticker-avoid data-in><span data-big="lock" data-t="sunny"></span></div>
+<div class="big-lock" data-sticker-avoid data-in><span data-big="lock" data-t="blush"></span></div>
 <div data-sticker-avoid data-in>
 <h2 id="privacy-title">Period data is personal. It stays on your iPhone.</h2>
 <p>Ursa has no servers and no accounts, so there's nothing for us to see. We never sell or share your data. No analytics, no ads, no tracking code.</p>
