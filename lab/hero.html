@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero lab · Ursa</title><meta name="robots" content="noindex">
+<base href="../">
+<link rel="stylesheet" href="hero.css">
+<style>
+@font-face { font-family: Jakarta; src: url(fonts/PlusJakartaSans.ttf); font-weight: 200 800; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 500 14px/1.4 Jakarta, system-ui; color: #111; background: #EDEDE8; display: grid; grid-template-columns: 1fr 300px; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+main { padding: 20px; display: grid; align-content: center; gap: 10px; }
+#hero { border-radius: 24px; cursor: crosshair; box-shadow: 0 1px 2px #0001, 0 12px 40px #0000000d; }
+#seed { font: 600 12px Jakarta; color: #66665F; font-variant-numeric: tabular-nums; }
+aside { overflow: auto; max-height: 100vh; padding: 20px 20px 20px 0; }
+label { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; margin: 0 0 12px; font-weight: 600; }
+label output { color: #66665F; font-variant-numeric: tabular-nums; }
+label input, label select { grid-column: 1 / -1; width: 100%; }
+.tabs { display: flex; gap: 4px; margin: 0 0 16px; }
+.tabs button { flex: 1; background: #fff; color: #111; padding: 8px 6px; font-size: 13px; }
+.tabs button[aria-pressed="true"] { background: #111; color: #fff; }
+button { font: 700 14px Jakarta; border: 0; border-radius: 99px; padding: 10px 16px; background: #111; color: #fff; cursor: pointer; }
+button.ghost { background: #fff; color: #111; }
+#rail { display: grid; gap: 6px; margin-top: 12px; }
+#rail button { text-align: left; background: #fff; color: #111; font-weight: 600; border-radius: 12px; }
+#msg { font-size: 12px; color: #66665F; min-height: 1.4em; margin: 8px 0; }
+</style></head>
+<body>
+<main><div id="hero" title="Click for a new one"></div><div id="seed"></div></main>
+<aside>
+<h3 style="margin:0 0 6px;font-weight:800">Hero lab</h3>
+<p style="margin:0 0 14px;color:#66665F">Click the hero for a new one. Move the knobs. Save the ones you like.</p>
+<div class="tabs" id="tabs"><button data-m="purikura">Purikura</button><button data-m="sheet">Sticker sheet</button><button data-m="scrapbook">Scrapbook</button></div>
+<div id="knobs"></div>
+<div style="display:flex;gap:8px"><button id="save">Save</button><button class="ghost" id="copy">Copy JSON</button></div>
+<div id="msg"></div>
+<div id="rail"></div>
+</aside>
+<script src="js/doodles.js"></script>
+<script src="js/hero.js"></script>
+<script>
+var cfg = { seed: 7, mode: 'purikura', paper: 'gingham', paperSize: 2.4, paperInk: .12, pink: 'candy', headline: 'tape',
+  tilt: 6, stickers: 7, stickerSize: 5.5, tapes: 2, doodles: 6, notes: 2, yellow: 1, bear: 1 };
+var KNOBS = [['paper', ['gingham', 'dots', 'grid', 'plain']], ['paperSize', 1, 5, .1], ['paperInk', .04, .3, .01],
+  ['pink', Object.keys(UrsaHero.PINKS)], ['headline', ['tape', 'sticker', 'plain']], ['tilt', 0, 12, .5],
+  ['stickers', 0, 12, 1], ['stickerSize', 3, 9, .25], ['tapes', 0, 4, 1], ['doodles', 0, 10, 1], ['notes', 0, 2, 1],
+  ['yellow', 0, 1, 1], ['bear', 0, 1, 1]];
+var box = document.getElementById('knobs');
+KNOBS.forEach(function (k) {
+  var l = document.createElement('label'), name = k[0], out = '<output id="o-' + name + '"></output>';
+  if (Array.isArray(k[1])) l.innerHTML = name + out + '<select id="k-' + name + '">' + k[1].map(function (v) { return '<option>' + v + '</option>'; }).join('') + '</select>';
+  else l.innerHTML = name + out + '<input type="range" id="k-' + name + '" min="' + k[1] + '" max="' + k[2] + '" step="' + k[3] + '">';
+  box.appendChild(l);
+  var inp = l.querySelector('#k-' + name);
+  inp.addEventListener('input', function () { cfg[name] = Array.isArray(k[1]) ? inp.value : +inp.value; draw(); });
+});
+document.querySelectorAll('#tabs button').forEach(function (b) { b.onclick = function () { cfg.mode = b.dataset.m; draw(); }; });
+function sync() {
+  KNOBS.forEach(function (k) { document.getElementById('k-' + k[0]).value = cfg[k[0]]; document.getElementById('o-' + k[0]).textContent = cfg[k[0]]; });
+  document.querySelectorAll('#tabs button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.m === cfg.mode); });
+}
+function draw() { UrsaHero.render(document.getElementById('hero'), cfg); sync(); document.getElementById('seed').textContent = cfg.mode + ' · seed ' + cfg.seed; }
+document.getElementById('hero').onclick = function () { cfg.seed = Math.floor(Math.random() * 1e9); draw(); };
+function json() { return JSON.stringify(cfg, null, 2); }
+function saved() { try { return JSON.parse(localStorage.getItem('ursa-hero') || '[]'); } catch (e) { return []; } }
+function rail() {
+  var r = document.getElementById('rail'); r.innerHTML = '';
+  saved().forEach(function (c, i) { var b = document.createElement('button'); b.textContent = (i + 1) + '. ' + c.mode + ' · ' + c.paper + ' · ' + c.headline + ' · seed ' + c.seed;
+    b.onclick = function () { cfg = Object.assign({}, c); draw(); }; r.appendChild(b); });
+}
+function say(t) { document.getElementById('msg').textContent = t; }
+document.getElementById('copy').onclick = function () { navigator.clipboard.writeText(json()); say('Copied the full config.'); };
+document.getElementById('save').onclick = function () {
+  var list = saved(); list.unshift(Object.assign({}, cfg)); localStorage.setItem('ursa-hero', JSON.stringify(list.slice(0, 30)));
+  navigator.clipboard && navigator.clipboard.writeText(json()).catch(function () {});
+  rail(); say('Saved and copied. Paste it to Claude with "harvest" to put it on the page.');
+};
+document.fonts.ready.then(draw); rail();
+</script>
+</body></html>
