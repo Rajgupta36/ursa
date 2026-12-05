@@ -46,9 +46,11 @@
 .hero3-art { position: absolute; inset: 0; }
 .hero3 .uh { background: none !important; }
 .hero3-text { position: absolute; left: 5cqw; top: 8cqw; width: 42cqw; z-index: 6; }
-.hero3-note { margin: 1.4cqw 0 0; font: 500 1.1cqw/1.4 Jakarta, system-ui; color: #66665F; }
+.hero3-note { margin: 1.4cqw 0 0; font: 500 max(12.5px, 1.1cqw)/1.4 Jakarta, system-ui; color: #5E5E57; }
+.hero3 .uh-lede { font-size: max(15px, 1.45cqw); }
+.hero3 .uh-button { font-size: max(14px, 1.3cqw); padding: max(11px, 1.1cqw) max(20px, 2cqw); user-select: none; }
 .hero3 .uh-button { cursor: default; }
-@media (max-width: 720px) {
+@media (max-width: 860px) {
   .hero3 { padding: 8px 10px 48px; }
   .hero3-frame { aspect-ratio: auto; border-radius: 24px;
     background-size: 18px 18px, 18px 18px, auto; }
@@ -150,7 +152,7 @@ figcaption b { display: block; font-size: 19px; color: var(--ink); letter-spacin
 /* Questions: a plain list. */
 .qs { margin-top: 28px; border-bottom: 1px solid var(--line); }
 .qs details { border-top: 1px solid var(--line); }
-.qs summary { list-style: none; cursor: pointer; padding: 20px 44px 20px 0; position: relative; font-weight: 800; font-size: 19px; letter-spacing: -.02em; touch-action: manipulation; }
+.qs summary { user-select: none; list-style: none; cursor: pointer; padding: 20px 44px 20px 0; position: relative; font-weight: 800; font-size: 19px; letter-spacing: -.02em; touch-action: manipulation; }
 .qs summary::-webkit-details-marker { display: none; }
 .qs summary::after { content: ""; position: absolute; right: 8px; top: 50%; width: 16px; height: 16px; margin-top: -8px;
   background: linear-gradient(currentColor, currentColor) center / 16px 2.5px no-repeat, linear-gradient(currentColor, currentColor) center / 2.5px 16px no-repeat;
@@ -169,7 +171,7 @@ figcaption b { display: block; font-size: 19px; color: var(--ink); letter-spacin
 
 /* Motion: everything plays once. Stickers pop on a soft spring; Reduce Motion only fades. */
 .motion [data-in] { opacity: 0; transform: translateY(18px); }
-.motion [data-in].is-in { opacity: 1; transform: none; transition: opacity .7s var(--ease), transform .8s var(--ease); }
+.motion [data-in].is-in { opacity: 1; transform: none; transition: opacity .5s var(--ease), transform .6s var(--ease); }
 .motion .s1[data-in].is-in { transform: rotate(-5deg); } .motion .s2[data-in].is-in { transform: rotate(2deg); } .motion .s3[data-in].is-in { transform: rotate(6deg); }
 .motion .s1[data-in] { transform: rotate(-5deg) translateY(24px); } .motion .s2[data-in] { transform: rotate(2deg) translateY(24px); } .motion .s3[data-in] { transform: rotate(6deg) translateY(24px); }
 .motion .sticker, .motion .stk, .motion .corner, .motion .big-lock { opacity: 0; }
@@ -184,4 +186,4 @@ figcaption b { display: block; font-size: 19px; color: var(--ink); letter-spacin
 .motion .in .big-lock, .motion .in.big-lock { transform: rotate(-7deg); }
 @media (hover: hover) and (pointer: fine) { .motion .in .sheet-grid li:hover .stk { transform: rotate(0deg) scale(1.06); transition: transform .25s var(--ease); } }
 .calm [data-in], .calm .sticker, .calm .stk, .calm .corner { opacity: 0; }
-.calm [data-in].is-in, .calm .in .sticker, .calm .in .stk, .calm .in .corner { opacity: 1; transition: opacity .5s linear; }
+.calm [data-in].is-in, .calm .in .sticker, .calm .in .stk, .calm .in .corner { opacity: 1; transition: opacity .3s linear; }
