@@ -1,8 +1,8 @@
-// Ursa home page: draws the doodles, the bear and the hand-drawn card outlines, then plays each once.
+// Cubby home page: draws the doodles, the bear and the hand-drawn card outlines, then plays each once.
 (function () {
   'use strict';
   window.__siteReady = true;
-  var D = window.UrsaDoodles, S = window.UrsaStickers, CFG = window.UrsaStickerConfigs || {};
+  var D = window.CubbyDoodles, S = window.CubbyStickers, CFG = window.CubbyStickerConfigs || {};
   var TINT = { candy: '#FF6B9A', sunny: '#FFD23F', leafy: '#7ED9A6', lavender: '#B8A8FF', sky: '#8DB4FF', coral: '#FF8E6E', blush: '#FFD3E2' };
   var $$ = function (q) { return [].slice.call(document.querySelectorAll(q)); };
 
@@ -12,7 +12,7 @@
 
   // Hero: the scrapbook page, drawn from the config saved in the hero lab.
   var art = document.getElementById('hero-art');
-  if (art && window.UrsaHero) window.UrsaHero.render(art, JSON.parse(art.dataset.hero));
+  if (art && window.CubbyHero) window.CubbyHero.render(art, JSON.parse(art.dataset.hero));
 
   // Bear and single big doodles.
   $$('[data-bear]').forEach(function (el) { el.innerHTML = D.bearSVG(el.dataset.bear, { edge: .05 }); });

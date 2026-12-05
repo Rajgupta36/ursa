@@ -4,7 +4,7 @@
    tape is see-through and darkens where it overlaps, the headline is a label, notes point at real features. */
 (function (root) {
   'use strict';
-  var D = root.UrsaDoodles, H = 56.25;
+  var D = root.CubbyDoodles, H = 56.25;
   var PINKS = { candy: '#FF6B9A', fluoro: '#FF3D8B', raspberry: '#D62767' };
   var SUNNY = '#FFD23F', BLUSH = '#FFD3E2', INK = '#111111';
   var SCREENS = { today: 'img/app/1-today.jpg', log: 'img/app/2-log.jpg', calendar: 'img/app/3-calendar.jpg', insights: 'img/app/4-insights.jpg' };
@@ -168,5 +168,5 @@
     Array.prototype.forEach.call(el.children, function (n, i) { n.style.setProperty('--i', i); });
   }
 
-  root.UrsaHero = { render: render, PINKS: PINKS, mulberry32: mulberry32 };
+  root.CubbyHero = { render: render, PINKS: PINKS, mulberry32: mulberry32 };
 })(window);

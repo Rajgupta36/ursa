@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hero lab · Ursa</title><meta name="robots" content="noindex">
+<title>Hero lab · Cubby</title><meta name="robots" content="noindex">
 <base href="../">
 <link rel="stylesheet" href="hero.css">
 <style>
@@ -40,7 +40,7 @@ button.ghost { background: #fff; color: #111; }
 var cfg = { seed: 7, mode: 'purikura', paper: 'gingham', paperSize: 2.4, paperInk: .12, pink: 'candy', headline: 'tape',
   tilt: 6, stickers: 7, stickerSize: 5.5, tapes: 2, doodles: 6, notes: 2, yellow: 1, bear: 1 };
 var KNOBS = [['paper', ['gingham', 'dots', 'grid', 'plain']], ['paperSize', 1, 5, .1], ['paperInk', .04, .3, .01],
-  ['pink', Object.keys(UrsaHero.PINKS)], ['headline', ['tape', 'sticker', 'plain']], ['tilt', 0, 12, .5],
+  ['pink', Object.keys(CubbyHero.PINKS)], ['headline', ['tape', 'sticker', 'plain']], ['tilt', 0, 12, .5],
   ['stickers', 0, 12, 1], ['stickerSize', 3, 9, .25], ['tapes', 0, 4, 1], ['doodles', 0, 10, 1], ['notes', 0, 2, 1],
   ['yellow', 0, 1, 1], ['bear', 0, 1, 1]];
 var box = document.getElementById('knobs');
@@ -57,7 +57,7 @@ function sync() {
   KNOBS.forEach(function (k) { document.getElementById('k-' + k[0]).value = cfg[k[0]]; document.getElementById('o-' + k[0]).textContent = cfg[k[0]]; });
   document.querySelectorAll('#tabs button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.m === cfg.mode); });
 }
-function draw() { UrsaHero.render(document.getElementById('hero'), cfg); sync(); document.getElementById('seed').textContent = cfg.mode + ' · seed ' + cfg.seed; }
+function draw() { CubbyHero.render(document.getElementById('hero'), cfg); sync(); document.getElementById('seed').textContent = cfg.mode + ' · seed ' + cfg.seed; }
 document.getElementById('hero').onclick = function () { cfg.seed = Math.floor(Math.random() * 1e9); draw(); };
 function json() { return JSON.stringify(cfg, null, 2); }
 function saved() { try { return JSON.parse(localStorage.getItem('ursa-hero') || '[]'); } catch (e) { return []; } }

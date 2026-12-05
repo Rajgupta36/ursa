@@ -61,7 +61,7 @@
   }
 
   function render(el, c) {
-    var D = root.UrsaDoodles, w = el.clientWidth, h = el.clientHeight, base = el.getBoundingClientRect();
+    var D = root.CubbyDoodles, w = el.clientWidth, h = el.clientHeight, base = el.getBoundingClientRect();
     var avoid = [].map.call(el.parentNode.querySelectorAll('[data-sticker-avoid]'), function (a) {
       var r = a.getBoundingClientRect(); return { x: r.left - base.left, y: r.top - base.top, w: r.width, h: r.height };
     });
@@ -75,5 +75,5 @@
     return items;
   }
 
-  root.UrsaStickers = { PALETTES: PALETTES, SETS: SETS, layout: layout, render: render, mulberry32: mulberry32 };
+  root.CubbyStickers = { PALETTES: PALETTES, SETS: SETS, layout: layout, render: render, mulberry32: mulberry32 };
 })(typeof window !== 'undefined' ? window : globalThis);

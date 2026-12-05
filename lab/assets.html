@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asset lab · Cubby</title><meta name="robots" content="noindex">
+<style>
+@font-face { font-family: Jakarta; src: url(../fonts/PlusJakartaSans.ttf); font-weight: 200 800; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 500 14px/1.4 Jakarta, system-ui; color: #111; background: #EDEDE8; display: grid; grid-template-columns: 1fr 320px; height: 100vh; -webkit-font-smoothing: antialiased; }
+main { display: grid; grid-template-rows: auto 1fr auto; min-height: 0; padding: 16px 20px; gap: 12px; }
+#tabs { display: flex; gap: 6px; }
+#tabs button { background: #fff; color: #111; }
+#tabs button[aria-pressed="true"] { background: #111; color: #fff; }
+#stage { min-height: 0; display: grid; place-items: center; cursor: crosshair; }
+#stage svg { max-width: 100%; max-height: 100%; width: auto; height: 100%; display: block; filter: drop-shadow(0 12px 40px #0000001a); }
+#seed { font: 600 12px Jakarta; color: #66665F; font-variant-numeric: tabular-nums; }
+aside { overflow: auto; padding: 16px 20px 20px 0; }
+label { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; margin: 0 0 10px; font-weight: 600; }
+label output { color: #66665F; font-variant-numeric: tabular-nums; }
+label input, label select { grid-column: 1 / -1; width: 100%; font: inherit; }
+button { font: 700 14px Jakarta; border: 0; border-radius: 99px; padding: 10px 16px; background: #111; color: #fff; cursor: pointer; }
+button.ghost { background: #fff; color: #111; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; }
+#rail { display: grid; gap: 6px; margin-top: 12px; }
+#rail button { text-align: left; background: #fff; color: #111; font-weight: 600; border-radius: 12px; font-size: 12px; }
+#msg { font-size: 12px; color: #66665F; min-height: 1.4em; margin: 8px 0; }
+h4 { margin: 14px 0 8px; font-weight: 800; }
+</style></head>
+<body>
+<main>
+  <div id="tabs" class="row"></div>
+  <div id="stage" title="Click for a new variation"></div>
+  <div id="seed"></div>
+</main>
+<aside>
+<h3 style="margin:0 0 6px;font-weight:800">Asset lab</h3>
+<p style="margin:0 0 12px;color:#66665F">Click the artwork for a new one. Move the knobs. Save the keepers.</p>
+<div class="row"><button id="save">Save</button><button class="ghost" id="png">Download PNG</button><button class="ghost" id="dl">JSON</button></div>
+<div id="msg"></div>
+<div id="knobs"></div>
+<h4>Saved</h4>
+<div id="rail"></div>
+</aside>
+<script src="../js/doodles.js"></script>
+<script src="../js/cubby-assets.js"></script>
+<script>
+
+/* ---- UI ---- */
+var cfg = Object.assign({}, DEFAULTS.icon);
+var tabs = document.getElementById('tabs');
+Object.keys(DEFAULTS).forEach(function (m) {
+  var b = document.createElement('button'); b.textContent = { icon: 'App icon', wordmark: 'Logo', sheet: 'Sticker sheet', frame: 'App Store frame' }[m];
+  b.onclick = function () { cfg = Object.assign({}, DEFAULTS[m], { seed: cfg.seed }); build(); draw(); }; b.dataset.m = m; tabs.appendChild(b);
+});
+function build() {
+  var box = document.getElementById('knobs'); box.innerHTML = '';
+  KNOBS[cfg.mode].forEach(function (k) {
+    var l = document.createElement('label'), name = k[0];
+    if (k[1] === 'text') l.innerHTML = name + '<output></output><input id="k-' + name + '" type="text">';
+    else if (Array.isArray(k[1])) l.innerHTML = name + '<output></output><select id="k-' + name + '">' + k[1].map(function (v) { return '<option>' + v + '</option>'; }).join('') + '</select>';
+    else l.innerHTML = name + '<output id="o-' + name + '"></output><input type="range" id="k-' + name + '" min="' + k[1] + '" max="' + k[2] + '" step="' + k[3] + '">';
+    box.appendChild(l);
+    var inp = l.querySelector('#k-' + name);
+    inp.addEventListener('input', function () { cfg[name] = inp.type === 'range' ? +inp.value : inp.value; draw(); });
+  });
+  [].forEach.call(tabs.children, function (b) { b.setAttribute('aria-pressed', b.dataset.m === cfg.mode); });
+}
+function sync() { KNOBS[cfg.mode].forEach(function (k) { var i = document.getElementById('k-' + k[0]); if (document.activeElement !== i) i.value = cfg[k[0]];
+  var o = document.getElementById('o-' + k[0]); if (o) o.textContent = cfg[k[0]]; }); }
+function draw() { document.getElementById('stage').innerHTML = render(cfg); sync();
+  document.getElementById('seed').textContent = cfg.mode + ' · seed ' + cfg.seed + ' · ' + SIZES[cfg.mode].join(' × ') + ' px'; }
+document.getElementById('stage').onclick = function () { cfg.seed = Math.floor(Math.random() * 1e9); draw(); };
+
+function json() { return JSON.stringify(cfg, null, 2); }
+function saved() { try { return JSON.parse(localStorage.getItem('cubby-assets') || '[]'); } catch (e) { return []; } }
+function rail() {
+  var r = document.getElementById('rail'); r.innerHTML = '';
+  saved().forEach(function (c, i) { var b = document.createElement('button'); b.textContent = (i + 1) + '. ' + c.mode + ' · ' + c.bg + ' · ' + (c.pose || '') + ' · seed ' + c.seed;
+    b.onclick = function () { cfg = Object.assign({}, c); build(); draw(); }; r.appendChild(b); });
+}
+function say(t) { document.getElementById('msg').textContent = t; }
+function download(name, blob) { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000); }
+document.getElementById('save').onclick = function () {
+  var list = saved(); list.unshift(Object.assign({}, cfg)); localStorage.setItem('cubby-assets', JSON.stringify(list.slice(0, 40)));
+  navigator.clipboard && navigator.clipboard.writeText(json()).catch(function () {});
+  rail(); say('Saved here and copied. Tell Claude which one is the keeper and it goes into docs/brand/generator/.');
+};
+document.getElementById('dl').onclick = function () { download('cubby-' + cfg.mode + '-' + cfg.seed + '.json', new Blob([json()], { type: 'application/json' })); };
+
+/* PNG export at real size. The font is embedded so the text survives rasterizing. Icons export square, no alpha. */
+var fontData = null;
+function font() {
+  if (fontData) return Promise.resolve(fontData);
+  return fetch('../fonts/PlusJakartaSans.ttf').then(function (r) { return r.blob(); }).then(function (b) {
+    return new Promise(function (ok) { var fr = new FileReader(); fr.onload = function () { fontData = fr.result; ok(fontData); }; fr.readAsDataURL(b); });
+  });
+}
+function toPNG(c) {
+  return font().then(function (f) {
+    var exp = Object.assign({}, c); if (exp.mode === 'icon') exp.mask = 0;
+    var s = render(exp).replace('<defs>', '<defs><style>@font-face{font-family:Jakarta;src:url(' + f + ');font-weight:200 800}</style>');
+    var W = SIZES[c.mode][0], H = SIZES[c.mode][1], img = new Image();
+    return new Promise(function (ok, bad) {
+      img.onload = function () { var cv = document.createElement('canvas'); cv.width = W; cv.height = H; var g = cv.getContext('2d');
+        g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.drawImage(img, 0, 0, W, H); cv.toBlob(ok, 'image/png'); };
+      img.onerror = bad; img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
+    });
+  });
+}
+document.getElementById('png').onclick = function () { say('Rendering…'); toPNG(cfg).then(function (b) { download('cubby-' + cfg.mode + '-' + cfg.seed + '.png', b); say('PNG downloaded.'); }, function () { say('Could not render the PNG.'); }); };
+window.CubbyAssets = { render: render, toPNG: toPNG, DEFAULTS: DEFAULTS };
+
+document.fonts.ready.then(function () { build(); draw(); rail(); });
+</script>
+</body></html>

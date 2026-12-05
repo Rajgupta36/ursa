@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App Store images · Cubby</title><meta name="robots" content="noindex">
+<style>
+@font-face { font-family: Jakarta; src: url(../fonts/PlusJakartaSans.ttf); font-weight: 200 800; }
+html, body { margin: 0; background: #EDEDE8; }
+body.one svg { display: block; width: 1320px; height: 2868px; }
+body.all { display: flex; gap: 24px; padding: 24px; overflow-x: auto; }
+body.all svg { flex: none; width: 300px; height: auto; border-radius: 18px; box-shadow: 0 12px 40px #0000001a; }
+</style></head>
+<body>
+<script src="../js/doodles.js"></script>
+<script src="../js/cubby-assets.js"></script>
+<script>
+/* The 7 App Store images (6.9", 1320 x 2868). Raw screens: scripts/appstore_capture.sh, copied into lab/raw/ (not committed).
+   One image at full size: appstore.html?n=3. All of them small: appstore.html */
+var F = CubbyGen.DEFAULTS.frame;
+var SHOTS = [
+  { headline: 'Your cycle, at a glance',   bg: 'lavender', image: 'raw/1-today.png',    peek: 'right', pose: 'wave',   seed: 11 },
+  { headline: 'Log a day in two taps',     bg: 'sunny',    image: 'raw/2-log.png',      peek: 'none',  seed: 22 },
+  { headline: "See what's coming",         bg: 'candy',    image: 'raw/3-calendar.png', peek: 'none',  seed: 33 },
+  { headline: 'Patterns in plain words',   bg: 'leafy',    image: 'raw/4-insights.png', peek: 'none',  seed: 44 },
+  { headline: 'No account.|No tracking.', bg: 'sky',      image: 'raw/5-privacy.png',  peek: 'none',  seed: 55 },
+  { headline: 'Right on your Home Screen', bg: 'coral',    image: 'raw/6-widgets.png',  peek: 'bottom', pose: 'sleepy', seed: 66 },
+  { headline: 'Meet Cubby,|your cycle buddy', bg: 'blush', peek: 'center', pose: 'cheer', phone: 0, zoom: 1.2, confetti: 12, seed: 77 }
+];
+var n = +new URLSearchParams(location.search).get('n');
+var list = n ? [SHOTS[n - 1]] : SHOTS;
+document.body.className = n ? 'one' : 'all';
+document.fonts.load('800 100px Jakarta').then(function () {
+  document.body.insertAdjacentHTML('beforeend', list.map(function (s) { return CubbyGen.render(Object.assign({}, F, s)); }).join(''));
+  document.body.setAttribute('data-ready', '1');
+});
+</script>
+</body></html>

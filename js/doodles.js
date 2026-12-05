@@ -1,4 +1,4 @@
-/* Ursa doodles for the web: a line-for-line port of Shared/Doodles.swift and the bear in
+/* Cubby doodles for the web: a line-for-line port of Shared/Doodles.swift and the bear in
    Bloom/DesignSystem/Mascot.swift, so the site draws exactly the same art as the app.
    Every doodle is three paths in a 0..100 box: ink (stroked), fill (candy, printed slightly off), dots (solid ink). */
 (function (root) {
@@ -319,7 +319,7 @@
       'Q' + g(x0) + ' ' + g(y0) + ' ' + g(x0 + r) + ' ' + g(y0) + 'Z';
   }
 
-  root.UrsaDoodles = {
+  root.CubbyDoodles = {
     names: Object.keys(DRAW).concat(Object.keys(ALIAS)),
     sets: {
       decor: ['flower', 'moon', 'heart', 'star', 'sparkle', 'cloud', 'sun', 'teaCup', 'hotWaterBottle', 'sleepyCat', 'leaf', 'lock'],
